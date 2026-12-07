@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo</title>
+
+<style>
+:root {
+  --bg:#111111;
+  --panel:#1b1b1b;
+  --panel2:#252525;
+  --text:#f5f5f0;
+  --muted:#999999;
+  --accent:#d6f36a;
+  --border:#333333;
+  --danger:#ff7777;
+}
+
+[data-theme="minimal"] {
+  --bg:#f3f0e8;
+  --panel:#ffffff;
+  --panel2:#eeece4;
+  --text:#24251f;
+  --muted:#77786e;
+  --accent:#779c22;
+  --border:#deded3;
+  --danger:#d84e4e;
+}
+
+[data-theme="ocean"] {
+  --bg:#111b2c;
+  --panel:#1b2b41;
+  --panel2:#263952;
+  --text:#f0f5ff;
+  --muted:#9cacc3;
+  --accent:#65baff;
+  --border:#344761;
+  --danger:#ff8585;
+}
+
+[data-theme="violet"] {
+  --bg:#21182b;
+  --panel:#30223d;
+  --panel2:#3d2c4e;
+  --text:#f8efff;
+  --muted:#b6a4c6;
+  --accent:#c69aff;
+  --border:#493754;
+  --danger:#ff899b;
+}
+
+[data-theme="forest"] {
+  --bg:#17251e;
+  --panel:#203329;
+  --panel2:#2b4033;
+  --text:#eff8ef;
+  --muted:#a3b9a7;
+  --accent:#79d6a0;
+  --border:#3a5141;
+  --danger:#ff8888;
+}
+
+[data-theme="ember"] {
+  --bg:#291a1a;
+  --panel:#382424;
+  --panel2:#49302c;
+  --text:#fff3ed;
+  --muted:#c2a59a;
+  --accent:#ff9c83;
+  --border:#59403a;
+  --danger:#ff7777;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  transition:background .2s,color .2s;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {cursor:pointer}
+
+header {
+  max-width:1100px;
+  margin:auto;
+  padding:22px 25px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+header h2 {
+  font-size:16px;
+  letter-spacing:3px;
+  font-weight:800;
+  color:var(--accent);
+}
+
+main {
+  max-width:1100px;
+  padding:28px 25px 60px;
+  margin:auto;
+}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:24px;
+}
+
+.toolbar h1 {
+  font-size:25px;
+  letter-spacing:-1px;
+}
+
+.toolbar-right {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+select,input,textarea {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:11px;
+  outline:none;
+  min-width:0;
+  width:100%;
+}
+
+select:focus,input:focus,textarea:focus {
+  border-color:var(--accent);
+}
+
+button {
+  border-radius:7px;
+  padding:10px 13px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+}
+
+.theme-select {
+  width:auto;
+  padding:10px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.stat {
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat h2 {
+  font-size:26px;
+  margin-top:8px;
+}
+
+.accent {color:var(--accent)}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 270px;
+  gap:20px;
+  align-items:start;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:20px;
+  margin-bottom:17px;
+}
+
+.card h3 {
+  font-size:17px;
+  margin-bottom:15px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:9px;
+  margin-bottom:10px;
+}
+
+.form-bottom {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-bottom:11px;
+}
+
+.primary {
+  background:var(--accent);
+  color:var(--bg);
+  border:0;
+  font-weight:bold;
+  padding:12px;
+  width:100%;
+}
+
+.search-row {
+  display:flex;
+  gap:9px;
+  margin-bottom:13px;
+}
+
+.search-row select {max-width:140px}
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:16px;
+}
+
+.filter {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.filter.active {
+  background:var(--accent);
+  color:var(--bg);
+  border-color:var(--accent);
+}
+
+.task {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:15px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:9px;
+}
+
+.task input[type=checkbox] {
+  width:17px;
+  height:17px;
+  margin-top:3px;
+  accent-color:var(--accent);
+}
+
+.task-content {
+  flex:1;
+  min-width:0;
+}
+
+.task-title {
+  font-size:14px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.task.completed .task-title {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.task-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:9px;
+}
+
+.tag {
+  font-size:10px;
+  background:var(--panel2);
+  color:var(--muted);
+  padding:5px 7px;
+  border-radius:4px;
+}
+
+.high {color:#ff8888}
+.medium {color:#edc46c}
+.low {color:#8bc8a0}
+.overdue {color:var(--danger)}
+
+.actions {
+  display:flex;
+  gap:5px;
+}
+
+.actions button {
+  padding:6px 9px;
+}
+
+.empty {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+}
+
+.progress-bar {
+  height:8px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
+  margin:14px 0;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:.3s;
+}
+
+.muted {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.timer {
+  text-align:center;
+  font-size:42px;
+  font-weight:bold;
+  margin:18px 0;
+}
+
+.timer-controls {
+  display:flex;
+  gap:6px;
+}
+
+.timer-controls button {
+  flex:1;
+}
+
+.side-action {
+  width:100%;
+  margin-top:8px;
+  background:var(--panel2);
+}
+
+.danger {color:var(--danger)}
+
+footer {
+  text-align:center;
+  border-top:1px solid var(--border);
+  padding:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:750px) {
+  .layout {grid-template-columns:1fr}
+  .stats {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:500px) {
+  main {padding:20px 14px 45px}
+  header {padding:19px 12px}
+  .toolbar {align-items:flex-start}
+  .toolbar h1 {font-size:21px}
+  .form-grid {grid-template-columns:1fr}
+  .form-bottom {grid-template-columns:1fr}
+  .card {padding:15px}
+  .toolbar-right {flex-wrap:wrap;justify-content:flex-end}
+  .theme-select {max-width:120px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>LOGIC WINS, BRUTE BURNS.</h2>
+</header>
+
+<main>
+
+  <div class="toolbar">
+    <h1>To-do list</h1>
+
+    <div class="toolbar-right">
+      <select class="theme-select" id="themeSelect"
+        aria-label="Choose theme">
+        <option value="midnight">Midnight</option>
+        <option value="minimal">Minimal</option>
+        <option value="ocean">Ocean</option>
+        <option value="violet">Violet</option>
+        <option value="forest">Forest</option>
+        <option value="ember">Ember</option>
+      </select>
+
+      <button onclick="exportTasks()">↓ Export</button>
+    </div>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <small>Total</small>
+      <h2 id="total">0</h2>
+    </div>
+    <div class="stat">
+      <small>Completed</small>
+      <h2 class="accent" id="done">0</h2>
+    </div>
+    <div class="stat">
+      <small>Remaining</small>
+      <h2 id="remaining">0</h2>
+    </div>
+    <div class="stat">
+      <small>Overdue</small>
+      <h2 id="overdue">0</h2>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <section>
+      <div class="card">
+        <h3 id="formHeading">Add a task</h3>
+
+        <form id="taskForm">
+          <div class="form-grid">
+            <input id="taskInput" placeholder="Enter a task..." maxlength="120" required>
+
+            <select id="priority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+
+            <select id="category">
+              <option>Study</option>
+              <option>Coding</option>
+              <option>Physics</option>
+              <option>Personal</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-bottom">
+            <input type="date" id="dueDate">
+            <input id="notes" placeholder="Notes (optional)" maxlength="250">
+          </div>
+
+          <button class="primary" type="submit" id="submitBtn">
+            + Add task
+          </button>
+        </form>
+      </div>
+
+      <div class="search-row">
+        <input id="search" placeholder="Search tasks...">
+
+        <select id="sort">
+          <option value="newest">Newest</option>
+          <option value="priority">Priority</option>
+          <option value="date">Due date</option>
+          <option value="alphabetical">A-Z</option>
+        </select>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="completed">Completed</button>
+        <button class="filter" data-filter="overdue">Overdue</button>
+      </div>
+
+      <div id="taskList"></div>
+
+      <button class="side-action danger" onclick="clearCompleted()">
+        Clear completed tasks
+      </button>
+    </section>
+
+    <aside>
+
+      <div class="card">
+        <h3>Progress</h3>
+        <h2 class="accent" id="percentage">0%</h2>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+        <p class="muted" id="progressText">No tasks yet.</p>
+      </div>
+
+      <div class="card">
+        <h3>Focus timer</h3>
+        <p class="muted">Pomodoro session</p>
+
+        <div class="timer" id="timer">25:00</div>
+
+        <div class="timer-controls">
+          <button class="primary" onclick="startTimer()">Start</button>
+          <button onclick="pauseTimer()">Pause</button>
+          <button onclick="resetTimer()">Reset</button>
+        </div>
+
+        <button class="side-action" onclick="setBreak()">
+          5-minute break
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Data</h3>
+
+        <button class="side-action"
+          onclick="document.getElementById('importFile').click()">
+          Import JSON backup
+        </button>
+
+        <input type="file" id="importFile"
+          accept=".json,application/json" hidden>
+
+        <button class="side-action danger" onclick="clearAll()">
+          Delete all tasks
+        </button>
+      </div>
+
+    </aside>
+
+  </div>
+</main>
+
+<footer>LOGIC WINS, BRUTE BURNS.</footer>
+
+<script>
+const STORAGE_KEY = "taskflow_v2";
+
+let tasks = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  tasks = Array.isArray(saved) ? saved : [];
+} catch {
+  tasks = [];
+}
+
+let currentFilter = "all";
+let editingId = null;
+
+// THEME
+const themeSelect = document.getElementById("themeSelect");
+
+function setTheme(theme) {
+  const valid = ["midnight","minimal","ocean","violet","forest","ember"];
+  if (!valid.includes(theme)) theme = "midnight";
+
+  document.documentElement.dataset.theme =
+    theme === "midnight" ? "" : theme;
+
+  themeSelect.value = theme;
+  localStorage.setItem("taskflow_theme",theme);
+}
+
+setTheme(localStorage.getItem("taskflow_theme") || "midnight");
+
+themeSelect.addEventListener("change",e => {
+  setTheme(e.target.value);
+});
+
+// STORAGE
+function save() {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));
+}
+
+function today() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  return d.toISOString().slice(0,10);
+}
+
+function isOverdue(t) {
+  return !!(t.dueDate && t.dueDate < today() && !t.completed);
+}
+
+// TASK FORM
+document.getElementById("taskForm").addEventListener("submit",e => {
+  e.preventDefault();
+
+  const data = {
+    text: document.getElementById("taskInput").value.trim(),
+    priority: document.getElementById("priority").value,
+    category: document.getElementById("category").value,
+    dueDate: document.getElementById("dueDate").value,
+    notes: document.getElementById("notes").value.trim()
+  };
+
+  if (!data.text) return;
+
+  if (editingId) {
+    tasks = tasks.map(t => t.id === editingId ? {...t,...data} : t);
+  } else {
+    tasks.unshift({
+      id: crypto.randomUUID(),
+      ...data,
+      completed:false,
+      createdAt:Date.now()
+    });
+  }
+
+  editingId = null;
+  document.getElementById("formHeading").textContent = "Add a task";
+  document.getElementById("submitBtn").textContent = "+ Add task";
+
+  e.target.reset();
+  save();
+  render();
+});
+
+function toggleTask(id) {
+  tasks = tasks.map(t =>
+    t.id === id ? {...t,completed:!t.completed} : t
+  );
+  save();
+  render();
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  save();
+  render();
+}
+
+function editTask(id) {
+  const t = tasks.find(t => t.id === id);
+  if (!t) return;
+
+  editingId = id;
+
+  document.getElementById("taskInput").value = t.text;
+  document.getElementById("priority").value = t.priority;
+  document.getElementById("category").value = t.category;
+  document.getElementById("dueDate").value = t.dueDate || "";
+  document.getElementById("notes").value = t.notes || "";
+
+  document.getElementById("formHeading").textContent = "Edit task";
+  document.getElementById("submitBtn").textContent = "Save changes";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearCompleted() {
+  if (!confirm("Clear completed tasks?")) return;
+  tasks = tasks.filter(t => !t.completed);
+  save();
+  render();
+}
+
+function clearAll() {
+  if (!confirm("Delete all tasks?")) return;
+  tasks = [];
+  save();
+  render();
+}
+
+// FILTERS
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click",() => {
+    currentFilter = btn.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    btn.classList.add("active");
+    render();
+  });
+});
+
+// SAFE TASK RENDERING
+function render() {
+  const list = document.getElementById("taskList");
+  list.replaceChildren();
+
+  let visible = tasks.filter(t => {
+    if (currentFilter === "active") return !t.completed;
+    if (currentFilter === "completed") return t.completed;
+    if (currentFilter === "overdue") return isOverdue(t);
+    return true;
+  });
+
+  const query = document.getElementById("search").value.toLowerCase();
+
+  visible = visible.filter(t =>
+    t.text.toLowerCase().includes(query) ||
+    (t.category || "").toLowerCase().includes(query) ||
+    (t.notes || "").toLowerCase().includes(query)
+  );
+
+  const sort = document.getElementById("sort").value;
+  const rank = {high:0,medium:1,low:2};
+
+  if (sort === "priority") {
+    visible.sort((a,b) => rank[a.priority]-rank[b.priority]);
+  } else if (sort === "date") {
+    visible.sort((a,b) =>
+      (a.dueDate || "9999").localeCompare(b.dueDate || "9999")
+    );
+  } else if (sort === "alphabetical") {
+    visible.sort((a,b) => a.text.localeCompare(b.text));
+  } else {
+    visible.sort((a,b) => b.createdAt-a.createdAt);
+  }
+
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No tasks found.";
+    list.appendChild(empty);
+  }
+
+  visible.forEach(t => {
+    const item = document.createElement("div");
+    item.className = "task" + (t.completed ? " completed" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = t.completed;
+    checkbox.addEventListener("change",() => toggleTask(t.id));
+
+    const content = document.createElement("div");
+    content.className = "task-content";
+
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = t.text;
+    content.appendChild(title);
+
+    if (t.notes) {
+      const note = document.createElement("p");
+      note.className = "muted";
+      note.textContent = t.notes;
+      note.style.marginTop = "6px";
+      content.appendChild(note);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+
+    const tagData = [
+      [t.category,""],
+      [t.priority + " priority",t.priority]
+    ];
+
+    if (t.dueDate) {
+      tagData.push([
+        "Due: " + t.dueDate,
+        isOverdue(t) ? "overdue" : ""
+      ]);
+    }
+
+    tagData.forEach(([label,cls]) => {
+      const tag = document.createElement("span");
+      tag.className = "tag " + cls;
+      tag.textContent = label;
+      meta.appendChild(tag);
+    });
+
+    content.appendChild(meta);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.textContent = "✎";
+    edit.setAttribute("aria-label","Edit task");
+    edit.addEventListener("click",() => editTask(t.id));
+
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.setAttribute("aria-label","Delete task");
+    del.addEventListener("click",() => deleteTask(t.id));
+
+    actions.append(edit,del);
+    item.append(checkbox,content,actions);
+    list.appendChild(item);
+  });
+
+  updateStats();
+}
+
+// STATISTICS
+function updateStats() {
+  const total = tasks.length;
+  const done = tasks.filter(t => t.completed).length;
+  const remaining = total-done;
+  const overdue = tasks.filter(isOverdue).length;
+  const percentage = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("done").textContent = done;
+  document.getElementById("remaining").textContent = remaining;
+  document.getElementById("overdue").textContent = overdue;
+
+  document.getElementById("percentage").textContent = percentage+"%";
+  document.getElementById("progress").style.width = percentage+"%";
+  document.getElementById("progressText").textContent =
+    total ? done+" of "+total+" tasks completed." : "No tasks yet.";
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+
+// EXPORT
+function exportTasks() {
+  const blob = new Blob(
+    [JSON.stringify(tasks,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "todo-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// IMPORT
+document.getElementById("importFile").addEventListener("change",async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!Array.isArray(imported) ||
+      imported.some(t =>
+        !t || typeof t.text !== "string" ||
+        typeof t.completed !== "boolean" ||
+        !["high","medium","low"].includes(t.priority)
+      )) {
+      throw new Error("Invalid file");
+    }
+
+    const ids = new Set(tasks.map(t => t.id));
+
+    imported.forEach(t => {
+      if (!ids.has(t.id)) {
+        tasks.push({
+          ...t,
+          id:crypto.randomUUID(),
+          text:t.text.slice(0,120),
+          notes:typeof t.notes === "string" ? t.notes.slice(0,250) : "",
+          createdAt:Number.isFinite(t.createdAt) ? t.createdAt : Date.now()
+        });
+      }
+    });
+
+    save();
+    render();
+    alert("Import successful!");
+  } catch {
+    alert("Invalid backup file.");
+  }
+
+  e.target.value = "";
+});
+
+// POMODORO
+let seconds = 25*60;
+let interval = null;
+
+function displayTimer() {
+  document.getElementById("timer").textContent =
+    String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+    String(seconds%60).padStart(2,"0");
+}
+
+function startTimer() {
+  if (interval) return;
+
+  interval = setInterval(() => {
+    if (seconds > 0) {
+      seconds--;
+      displayTimer();
+    } else {
+      pauseTimer();
+      alert("Focus session complete!");
+    }
+  },1000);
+}
+
+function pauseTimer() {
+  clearInterval(interval);
+  interval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  seconds = 25*60;
+  displayTimer();
+}
+
+function setBreak() {
+  pauseTimer();
+  seconds = 5*60;
+  displayTimer();
+}
+
+render();
+displayTimer();
+</script>
+
+</body>
+</html>
