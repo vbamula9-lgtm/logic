@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,89 +10,97 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #101114;
-  --surface: #191b20;
-  --surface2: #22252c;
-  --text: #f1f2f4;
-  --muted: #9298a5;
-  --border: #30343d;
-  --accent: #a78bfa;
-  --accent-soft: #30264b;
+:root,
+[data-theme="midnight"] {
+  --bg: #0b0d12;
+  --surface: #13161f;
+  --surface2: #1b202c;
+  --text: #f1f4f9;
+  --muted: #8e96a8;
+  --border: #272d3d;
+  --accent: #818cf8;
+  --accent-soft: #1e233d;
+  --btn-text: #0b0d12;
   --danger: #fb7185;
   --success: #4ade80;
   --warning: #fbbf24;
-  --shadow: 0 15px 40px rgba(0,0,0,.18);
+  --shadow: 0 15px 40px rgba(0,0,0,.22);
 }
 
-[data-theme="paper"] {
-  --bg: #f3f0e9;
-  --surface: #fffdf8;
-  --surface2: #eeeae1;
-  --text: #25251f;
-  --muted: #77766d;
-  --border: #ded9ce;
-  --accent: #756044;
-  --accent-soft: #eae2d4;
-  --danger: #c64f50;
-  --success: #36835b;
-  --warning: #a87825;
+[data-theme="minimal"] {
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface2: #f0f0f2;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --accent: #18181b;
+  --accent-soft: #e4e4e7;
+  --btn-text: #ffffff;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --shadow: 0 10px 30px rgba(0,0,0,.05);
 }
 
-[data-theme="blue"] {
-  --bg: #0b1424;
-  --surface: #121f34;
-  --surface2: #1b2c45;
-  --text: #edf4ff;
-  --muted: #91a6c3;
-  --border: #293c58;
-  --accent: #60a5fa;
-  --accent-soft: #1c3557;
+[data-theme="ocean"] {
+  --bg: #07131c;
+  --surface: #0d1f2d;
+  --surface2: #142c3e;
+  --text: #e6f4fa;
+  --muted: #84a9bf;
+  --border: #1e3d54;
+  --accent: #38bdf8;
+  --accent-soft: #12334a;
+  --btn-text: #07131c;
   --danger: #fb7185;
+  --success: #34d399;
+  --warning: #fbbf24;
+}
+
+[data-theme="violet"] {
+  --bg: #130e1c;
+  --surface: #1d152b;
+  --surface2: #281e3b;
+  --text: #f5effc;
+  --muted: #a695bd;
+  --border: #392b52;
+  --accent: #c084fc;
+  --accent-soft: #33204a;
+  --btn-text: #130e1c;
+  --danger: #f472b6;
+  --success: #4ade80;
+  --warning: #facc15;
+}
+
+[data-theme="forest"] {
+  --bg: #0b1410;
+  --surface: #12211a;
+  --surface2: #192e24;
+  --text: #eaf5ef;
+  --muted: #8ba898;
+  --border: #254033;
+  --accent: #4ade80;
+  --accent-soft: #183626;
+  --btn-text: #0b1410;
+  --danger: #f87171;
   --success: #4ade80;
   --warning: #fbbf24;
 }
 
-[data-theme="lavender"] {
-  --bg: #171321;
-  --surface: #211b30;
-  --surface2: #30263f;
-  --text: #f4edff;
-  --muted: #ad9dbf;
-  --border: #41344f;
-  --accent: #c4a7ff;
-  --accent-soft: #3c2d53;
-  --danger: #ff829e;
-  --success: #79d6a0;
-  --warning: #f6c66a;
-}
-
-[data-theme="sage"] {
-  --bg: #111b18;
-  --surface: #192722;
-  --surface2: #23362e;
-  --text: #eaf4ed;
-  --muted: #9bb2a4;
-  --border: #334b3e;
-  --accent: #8fc6a4;
-  --accent-soft: #294637;
-  --danger: #f28b85;
-  --success: #78d6a0;
-  --warning: #e9bd6d;
-}
-
-[data-theme="espresso"] {
-  --bg: #1b1512;
-  --surface: #281e19;
-  --surface2: #382a22;
-  --text: #f6eee7;
-  --muted: #b5a294;
-  --border: #49372c;
-  --accent: #d6a477;
-  --accent-soft: #4a3427;
-  --danger: #ef8580;
-  --success: #91c69c;
-  --warning: #e9bd6d;
+[data-theme="ember"] {
+  --bg: #160e0c;
+  --surface: #221613;
+  --surface2: #301e1a;
+  --text: #fbf1ee;
+  --muted: #b5978e;
+  --border: #452c26;
+  --accent: #fb923c;
+  --accent-soft: #422319;
+  --btn-text: #160e0c;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #facc15;
 }
 
 * {
@@ -108,7 +115,7 @@ body {
   font-family: "DM Sans", sans-serif;
   min-height: 100vh;
   transition: background .25s, color .25s;
-  padding: 28px 16px 60px;
+  padding: 28px 24px 60px;
 }
 
 button, input, select, textarea {
@@ -121,18 +128,16 @@ button {
 
 .app {
   width: 100%;
-  max-width: 900px;
+  max-width: 1360px;
   margin: auto;
 }
-
-/* TOP BAR */
 
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .motto {
@@ -145,7 +150,7 @@ button {
 
 .theme-select {
   width: auto;
-  max-width: 135px;
+  max-width: 145px;
   padding: 8px 30px 8px 11px;
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -155,13 +160,28 @@ button {
   outline: none;
 }
 
-/* FILTERS */
+/* 50 / 50 Split Layout */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.left-pane {
+  position: sticky;
+  top: 24px;
+}
+
+.right-pane {
+  min-width: 0;
+}
 
 .filters {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  margin-bottom: 19px;
+  margin-bottom: 16px;
 }
 
 .filter-btn {
@@ -186,8 +206,6 @@ button {
   color: var(--accent);
 }
 
-/* SEARCH */
-
 .search-wrap {
   margin-bottom: 18px;
 }
@@ -211,14 +229,11 @@ select:focus {
   border-color: var(--accent);
 }
 
-/* PANELS */
-
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 15px;
-  padding: 21px;
-  margin-bottom: 18px;
+  padding: 22px;
   box-shadow: var(--shadow);
 }
 
@@ -229,12 +244,10 @@ select:focus {
   margin-bottom: 16px;
 }
 
-/* FORM */
-
 .task-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
 .field-group {
@@ -270,12 +283,12 @@ select {
 
 textarea {
   resize: vertical;
-  min-height: 75px;
+  min-height: 85px;
 }
 
 .primary-btn {
   background: var(--accent);
-  color: #171321;
+  color: var(--btn-text);
   border: none;
   border-radius: 9px;
   padding: 13px 18px;
@@ -291,9 +304,10 @@ textarea {
 
 .form-actions {
   grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
 }
-
-/* TASK TOOLBAR */
 
 .task-toolbar {
   display: flex;
@@ -306,6 +320,7 @@ textarea {
 .task-count {
   color: var(--muted);
   font-size: 12px;
+  margin-bottom: 12px;
 }
 
 .sort-select {
@@ -313,8 +328,6 @@ textarea {
   max-width: 170px;
   padding: 8px 10px;
 }
-
-/* TASKS */
 
 .task-list {
   display: flex;
@@ -434,8 +447,6 @@ textarea {
   font-size: 13px;
 }
 
-/* BOTTOM ACTIONS */
-
 .bottom-actions {
   display: flex;
   flex-wrap: wrap;
@@ -460,6 +471,16 @@ textarea {
 
 .danger-text {
   color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .left-pane {
+    position: static;
+  }
 }
 
 @media (max-width: 600px) {
@@ -513,147 +534,147 @@ textarea {
 <body>
 <div class="app">
 
-  <!-- TOP BAR -->
   <header class="top-bar">
     <div class="motto">LOGIC WINS BRUTE BURNS.</div>
 
     <select class="theme-select" id="themeSelect" aria-label="Choose theme">
-      <option value="obsidian">Obsidian</option>
-      <option value="paper">Paper</option>
-      <option value="blue">Deep Blue</option>
-      <option value="lavender">Lavender</option>
-      <option value="sage">Sage</option>
-      <option value="espresso">Espresso</option>
+      <option value="midnight">Midnight</option>
+      <option value="minimal">Minimal</option>
+      <option value="ocean">Ocean</option>
+      <option value="violet">Violet</option>
+      <option value="forest">Forest</option>
+      <option value="ember">Ember</option>
     </select>
   </header>
 
-  <!-- FILTERS AT THE TOP -->
-  <nav class="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="active">Active</button>
-    <button class="filter-btn" data-filter="completed">Completed</button>
-    <button class="filter-btn" data-filter="overdue">Overdue</button>
-  </nav>
+  <main class="workspace">
+    <!-- Left Half: Add / Edit Task -->
+    <section class="panel left-pane">
+      <h2 class="panel-title" id="formTitle">Create a task</h2>
 
-  <!-- SEARCH -->
-  <div class="search-wrap">
-    <input
-      type="search"
-      class="search-input"
-      id="searchInput"
-      placeholder="Search your tasks..."
-      aria-label="Search tasks"
-    >
-  </div>
+      <form class="task-form" id="taskForm">
 
-  <!-- TASK CREATION -->
-  <section class="panel">
-    <h2 class="panel-title" id="formTitle">Create a task</h2>
+        <div class="field-group full">
+          <label class="field-label" for="taskTitle">Task</label>
+          <input
+            class="field"
+            id="taskTitle"
+            type="text"
+            placeholder="What needs to be done?"
+            maxlength="150"
+            required
+          >
+        </div>
 
-    <form class="task-form" id="taskForm">
+        <div class="field-group">
+          <label class="field-label" for="taskCategory">Category</label>
+          <select id="taskCategory">
+            <option value="General">General</option>
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Projects">Projects</option>
+          </select>
+        </div>
 
-      <div class="field-group full">
-        <label class="field-label" for="taskTitle">Task</label>
+        <div class="field-group">
+          <label class="field-label" for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="field-group full">
+          <label class="field-label" for="taskDeadline">Date</label>
+          <input class="field" id="taskDeadline" type="date">
+        </div>
+
+        <div class="field-group full">
+          <label class="field-label" for="taskNotes">Notes</label>
+          <textarea
+            class="field"
+            id="taskNotes"
+            placeholder="Optional notes"
+            maxlength="500"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" type="submit" id="submitBtn">
+            + Add Task
+          </button>
+          <button
+            class="secondary-btn"
+            type="button"
+            id="cancelEdit"
+            hidden
+          >
+            Cancel edit
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Right Half: Task Display & Controls -->
+    <div class="right-pane">
+      <nav class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="overdue">Overdue</button>
+      </nav>
+
+      <div class="search-wrap">
         <input
-          class="field"
-          id="taskTitle"
-          type="text"
-          placeholder="What needs to be done?"
-          maxlength="150"
-          required
+          type="search"
+          class="search-input"
+          id="searchInput"
+          placeholder="Search your tasks..."
+          aria-label="Search tasks"
         >
       </div>
 
-      <div class="field-group">
-        <label class="field-label" for="taskCategory">Category</label>
-        <select id="taskCategory">
-          <option value="General">General</option>
-          <option value="Study">Study</option>
-          <option value="Work">Work</option>
-          <option value="Personal">Personal</option>
-          <option value="Fitness">Fitness</option>
-          <option value="Projects">Projects</option>
-        </select>
-      </div>
+      <section class="panel">
+        <div class="task-toolbar">
+          <div class="panel-title" style="margin:0">Your tasks</div>
 
-      <div class="field-group">
-        <label class="field-label" for="taskPriority">Priority</label>
-        <select id="taskPriority">
-          <option value="low">Low</option>
-          <option value="medium" selected>Medium</option>
-          <option value="high">High</option>
-        </select>
-      </div>
+          <select class="sort-select" id="sortSelect" aria-label="Sort tasks">
+            <option value="created">Newest first</option>
+            <option value="deadline">Deadline</option>
+            <option value="priority">Priority</option>
+            <option value="alphabetical">Alphabetical</option>
+          </select>
+        </div>
 
-      <div class="field-group">
-        <label class="field-label" for="taskDeadline">Deadline</label>
-        <input class="field" id="taskDeadline" type="date">
-      </div>
+        <div class="task-count" id="taskCount"></div>
+        <div class="task-list" id="taskList"></div>
 
-      <div class="field-group">
-        <label class="field-label" for="taskNotes">Notes</label>
-        <input
-          class="field"
-          id="taskNotes"
-          type="text"
-          placeholder="Optional notes"
-          maxlength="500"
-        >
-      </div>
+        <div class="bottom-actions">
+          <button class="secondary-btn" id="exportBtn">Export JSON</button>
 
-      <div class="form-actions">
-        <button class="primary-btn" type="submit" id="submitBtn">
-          + Add Task
-        </button>
-        <button
-          class="secondary-btn"
-          type="button"
-          id="cancelEdit"
-          hidden
-        >
-          Cancel edit
-        </button>
-      </div>
+          <button class="secondary-btn" id="importBtn">Import JSON</button>
+          <input
+            type="file"
+            id="importFile"
+            accept=".json,application/json"
+            hidden
+          >
 
-    </form>
-  </section>
+          <button class="secondary-btn" id="clearCompletedBtn">
+            Clear completed
+          </button>
 
-  <!-- TASK LIST -->
-  <section class="panel">
-    <div class="task-toolbar">
-      <div class="panel-title" style="margin:0">Your tasks</div>
-
-      <select class="sort-select" id="sortSelect" aria-label="Sort tasks">
-        <option value="created">Newest first</option>
-        <option value="deadline">Deadline</option>
-        <option value="priority">Priority</option>
-        <option value="alphabetical">Alphabetical</option>
-      </select>
+          <button class="secondary-btn danger-text" id="clearAllBtn">
+            Clear all
+          </button>
+        </div>
+      </section>
     </div>
-
-    <div class="task-count" id="taskCount"></div>
-    <div class="task-list" id="taskList"></div>
-
-    <div class="bottom-actions">
-      <button class="secondary-btn" id="exportBtn">Export JSON</button>
-
-      <button class="secondary-btn" id="importBtn">Import JSON</button>
-      <input
-        type="file"
-        id="importFile"
-        accept=".json,application/json"
-        hidden
-      >
-
-      <button class="secondary-btn" id="clearCompletedBtn">
-        Clear completed
-      </button>
-
-      <button class="secondary-btn danger-text" id="clearAllBtn">
-        Clear all
-      </button>
-    </div>
-  </section>
+  </main>
 
 </div>
 
@@ -940,7 +961,10 @@ taskList.addEventListener("click", event => {
     $("submitBtn").textContent = "Save changes";
     $("cancelEdit").hidden = false;
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.innerWidth <= 900) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    $("taskTitle").focus();
   }
 
   if (action === "delete") {
@@ -968,8 +992,6 @@ taskList.addEventListener("change", event => {
   renderTasks();
 });
 
-/* FILTERS */
-
 document.querySelectorAll(".filter-btn").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -983,34 +1005,26 @@ document.querySelectorAll(".filter-btn").forEach(button => {
   });
 });
 
-/* SEARCH */
-
 $("searchInput").addEventListener("input", event => {
   searchTerm = event.target.value.trim().toLowerCase();
   renderTasks();
 });
 
-/* SORT */
-
 $("sortSelect").addEventListener("change", renderTasks);
-
-/* THEMES */
 
 function setTheme(theme) {
   const validThemes = [
-    "obsidian",
-    "paper",
-    "blue",
-    "lavender",
-    "sage",
-    "espresso"
+    "midnight",
+    "minimal",
+    "ocean",
+    "violet",
+    "forest",
+    "ember"
   ];
 
-  if (!validThemes.includes(theme)) theme = "obsidian";
+  if (!validThemes.includes(theme)) theme = "midnight";
 
-  document.documentElement.dataset.theme =
-    theme === "obsidian" ? "" : theme;
-
+  document.documentElement.dataset.theme = theme;
   $("themeSelect").value = theme;
 
   localStorage.setItem(THEME_KEY, theme);
@@ -1019,8 +1033,6 @@ function setTheme(theme) {
 $("themeSelect").addEventListener("change", event => {
   setTheme(event.target.value);
 });
-
-/* EXPORT */
 
 $("exportBtn").addEventListener("click", () => {
   const blob = new Blob(
@@ -1037,8 +1049,6 @@ $("exportBtn").addEventListener("click", () => {
 
   URL.revokeObjectURL(url);
 });
-
-/* IMPORT */
 
 $("importBtn").addEventListener("click", () => {
   $("importFile").click();
@@ -1097,8 +1107,6 @@ $("importFile").addEventListener("change", async event => {
   event.target.value = "";
 });
 
-/* CLEAR COMPLETED */
-
 $("clearCompletedBtn").addEventListener("click", () => {
   const completed = tasks.filter(task => task.completed).length;
 
@@ -1115,8 +1123,6 @@ $("clearCompletedBtn").addEventListener("click", () => {
   renderTasks();
 });
 
-/* CLEAR ALL */
-
 $("clearAllBtn").addEventListener("click", () => {
   if (!tasks.length) return;
 
@@ -1129,11 +1135,9 @@ $("clearAllBtn").addEventListener("click", () => {
   renderTasks();
 });
 
-/* INITIALIZE */
-
 loadTasks();
 
-const savedTheme = localStorage.getItem(THEME_KEY) || "obsidian";
+const savedTheme = localStorage.getItem(THEME_KEY) || "midnight";
 setTheme(savedTheme);
 
 renderTasks();
